@@ -1,0 +1,51 @@
+
+{# Django 템플릿 한 줄 주석 #}
+
+ {% comment %}
+
+ {% endcomment %}
+
+ {# {{ key }}: 변수값 출력 #}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Variable/Filters</title>
+</head>
+<body>
+    <h1>Variable/Filters</h1>
+
+    <h2>Variable</h2>
+
+        {#  render() 호출 시 전달된 context 값 이용 가능 #}
+    <p>MY name is {{name }}</p>
+    <p>age: {{age }}</p>
+    <p>fruits: {{ fruits }}</p>
+    <p>fruits.0: {{ fruits.0 }}</p>
+    <p>{{ users }}</p>
+
+    <p>{{ users.0.name }}</p>
+
+    <hr>
+    <h2>Filters</h2>
+
+    <p>upper: {{ name|upper }}</p>
+    <p>{{ age|add:1 }}</p>
+    <p>`upper`는 문자열을 대문자로 변환한다.</p>
+
+    <p>{{ age|add:num|add:5 }}</p>
+    <p>{{ today|date:"Y/m/d (D) A h:i:s" }}</p>
+
+    {# now: 현재 템플릿이 렌더링 된 시간을 반환하는 함수 #}
+    {% now "Y" as current_year %}
+    <p>올해는 {{ current_year }}년이다.</p>
+
+    {% with username='gogd' x=1234 %}
+        <p>{{ username }} / {{ x }}</p>
+    {% endwith %}
+
+    <p>블록 밖: {{ username }} / {{ x }}</p>
+
+</body>
+</html>
