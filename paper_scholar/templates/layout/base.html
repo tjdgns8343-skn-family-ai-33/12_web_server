@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Paper Scholar{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{% url 'library:paper_list' %}">📄 Paper Scholar</a>
+            <nav class="nav">
+                <a class="nav-link {% if request.resolver_match.app_name == 'chat' %}is-active{% endif %}"
+                   href="{% url 'chat:chat_page' %}">PAPER BOT</a>
+                <a class="nav-link {% if request.resolver_match.app_name == 'library' %}is-active{% endif %}"
+                   href="{% url 'library:paper_list' %}">내 서재</a>
+            </nav>
+        </aside>
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

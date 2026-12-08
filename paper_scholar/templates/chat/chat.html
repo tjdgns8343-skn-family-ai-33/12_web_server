@@ -1,0 +1,33 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}PAPER BOT | Paper Scholar{% endblock %}
+
+{% block content %}
+<div class="chat-header">
+    <h1>PAPER BOT</h1>
+    <button id="reset-button" class="button-outline" type="button">새 대화</button>
+</div>
+
+<div id="chat-messages" class="chat-messages" aria-live="polite">
+    <div class="message bot-message">내 서재 확인과 논문 질문을 도와드립니다. 예: "내 서재에 뭐가 있어?"</div>
+</div>
+
+<form id="chat-form" class="chat-form">
+    {% csrf_token %}
+    <textarea id="chat-input" rows="2" maxlength="2000" placeholder="질문을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)"></textarea>
+    <button id="send-button" type="submit">전송</button>
+</form>
+<p id="chat-status" class="chat-status" role="status"></p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 주소는 템플릿의 url 태그로 만들어 JS에 넘긴다. JS 파일에 주소를 직접 적지 않기 위함이다.
+    const CHAT_URLS = {
+        api: "{% url 'chat:chat_api' %}",
+        reset: "{% url 'chat:reset_chat' %}",
+    };
+</script>
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

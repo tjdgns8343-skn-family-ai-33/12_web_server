@@ -1,0 +1,14 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}{{ paper.title }} | Paper Scholar{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'library:paper_list' %}">← 목록으로</a>
+<h1>{{ paper.title }}</h1>
+<p class="authors">{{ paper.authors }}</p>
+<h2>초록</h2>
+<p class="summary">{{ paper.summary|linebreaksbr }}</p>
+{% if paper.pdf_url %}
+<a class="button" href="{{ paper.pdf_url }}" target="_blank" rel="noopener">arXiv PDF 열기</a>
+{% endif %}
+{% endblock %}

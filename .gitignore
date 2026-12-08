@@ -55,3 +55,7 @@ Desktop.ini
 
 # Rebuildable distribution archives
 *.zip
+
+.env
+.env.*
+!.env.example

@@ -1,0 +1,24 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}내 서재 | Paper Scholar{% endblock %}
+
+{% block content %}
+<h1>내 서재</h1>
+<form method="get" class="search-form">
+    <input type="search" name="q" value="{{ keyword }}" placeholder="제목으로 검색">
+    <button type="submit">검색</button>
+</form>
+<p class="count">{{ papers|length }}편</p>
+<ul class="paper-list">
+    {% for paper in papers %}
+    <li>
+        <a href="{% url 'library:paper_detail' paper.id %}">
+            <strong>{{ paper.title }}</strong>
+            <small>{{ paper.authors|truncatechars:80 }}</small>
+        </a>
+    </li>
+    {% empty %}
+    <li class="empty">검색 결과가 없습니다.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
